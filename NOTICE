@@ -1,7 +1,7 @@
 Third-party notices
 ===================
 
-1. Kyutai REKI (https://github.com/kyutai-labs/reki, commit b2a3393), MIT License.
+1. Kyutai REKI (https://github.com/kyutai-labs/reki, commit 62c9aa5), MIT License.
 
    This repository does not vendor REKI; scripts/setup.sh clones it into third_party/ (git-ignored).
    Parts of this repository are derived from REKI's code:

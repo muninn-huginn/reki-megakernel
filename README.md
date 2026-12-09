@@ -245,7 +245,7 @@ compile, with unchanged replay time. The version ladder reproduced too (`results
 | | |
 |---|---|
 | GPU | NVIDIA H100 80GB HBM3 (SXM), driver 595.91, cloud container |
-| software | Python 3.12, torch 2.10.0+cu128, triton 3.6.0, transformers 5.3.0, flash-linear-attention 0.4.2 (Kyutai's `pixi.lock`), REKI at `b2a3393` |
+| software | Python 3.12, torch 2.10.0+cu128, triton 3.6.0, transformers 5.3.0, flash-linear-attention 0.4.2 (Kyutai's `pixi.lock`), REKI at `b2a3393` (`make setup` now pins `62c9aa5`: same inference path, only pretraining code added) |
 | measured call | `RekiPolicy.predict`: uint8 images + raw state + task text in, unnormalized action chunk on the host out; batch 1 |
 | inputs | `HuggingFaceVLA/libero` chunk 000, files 000/060/120/180/240/300/360: 24 episodes, 19 tasks, every 10th frame (the model's 1 s history stride), 440 frames; register memory carried within and reset between episodes |
 | noise | call *i* draws its flow noise from a CUDA generator seeded 1234 + *i*: every path sees the same noise per frame |
@@ -263,7 +263,8 @@ torch sees, and with the default thread count CPU preprocessing was throttled on
   every program resident at once; otherwise the software grid barrier deadlocks.
 - Step 1, the modulations and `register_prepare` remain Kyutai's compiled code.
 - The compiled prefill is not bitwise equal to Kyutai's and uses their private `_LayoutGraph`. The host
-  fixes copy Kyutai's `predict` and image preprocessing at `b2a3393` and must track upstream changes.
+  fixes copy Kyutai's `predict` and image preprocessing at `b2a3393` (unchanged through `62c9aa5`) and must
+  track upstream changes.
 - All steps run in one launch, so nothing can run between steps. Per-step guidance such as real-time
   chunking would need a launch per step or the guidance inside the kernel. REKI has no such hook.
 - The GPU image path only takes images already at REKI's input size (LIBERO's 256×256). A camera at another
@@ -291,7 +292,7 @@ On a machine with one NVIDIA GPU (driver ≥ 570), git, make and [uv](https://do
 
 ```bash
 git clone https://github.com/muninn-huginn/reki-megakernel && cd reki-megakernel
-make setup                          # .venv, REKI @ b2a3393, pinned torch/triton/transformers/fla, weights + LIBERO frames
+make setup                          # .venv, REKI @ 62c9aa5, pinned torch/triton/transformers/fla, weights + LIBERO frames
 source .venv/bin/activate
 make all OUT=results/mine           # every path of both rounds, |Δ|, kernel counts, breakdowns, checks, ladder v1-v5 (~30-40 min on H100)
 make -k gpu OUT=results/gpus/mine   # shorter set used for the other GPUs (~25 min)

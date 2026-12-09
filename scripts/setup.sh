@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-REKI_COMMIT=b2a3393667f3240e9fad4af1bf302a2c08476193        # kyutai-labs/reki, 2026-10-21
+REKI_COMMIT=62c9aa5b66ce2353d017148cb53a98cd63298296        # kyutai-labs/reki, 2026-11-26
 WEIGHTS_REV=589bd83a1237d45764fec65830a134ed8a5e3b69         # kyutai/reki-2b-libero
 LIBERO_REV=86958911c0f959db2bbbdb107eb3e17c5f9c798e          # HuggingFaceVLA/libero (dataset)
 
